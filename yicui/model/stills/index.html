@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#faf8f2">
 <meta name="referrer" content="no-referrer">
 <meta property="og:title" content="逸翠庭 · 全屋高清渲染">
-<meta property="og:description" content="暖法式复古奶油风，13 个三维模型视角。">
+<meta property="og:description" content="暖法式复古奶油风，36 个三维模型视角。">
 <meta property="og:image" content="https://a459085509-a11y.github.io/hello-renhao98/yicui/model/stills/1.jpg">
 <title>逸翠庭 · 高清渲染</title>
 <link rel="icon" href="data:,">
@@ -81,6 +81,10 @@ body.tight{overflow:hidden}
 .stamp{display:none;position:absolute;left:14px;top:14px;color:#503a29;background:#fffef3e8;border-radius:3px;padding:6px 12px;font-size:14px}.prior .stamp{display:block}.prior #compare{background:#624430;color:white}.prior .links #hd{background:none;color:#4d311a}.tip b{font-weight:500}.tip{color:#775e47}
 @media(max-width:780px){.links{gap:6px}.links a,.links button{font-size:13px;padding:8px 7px;gap:4px}.links svg{display:none}}
 @media(max-width:365px){.links a,.links button{font-size:12px;padding:8px 4px}.stamp{font-size:12px}}
+
+.links [hidden]{display:none!important}.thumb{min-width:96px}.title h1{white-space:nowrap}.counter{flex:none}.tip{flex-wrap:wrap}.thumbnail{height:auto}
+@media(max-width:620px){.thumb{min-width:95px}.title h1{font-size:19px}.title{gap:8px}.links{justify-content:center}}
+@media(max-width:345px){.title h1{font-size:17px}.links a,.links button{font-size:12px}.title{gap:5px}}
 </style>
 </head>
 <body>
@@ -93,20 +97,20 @@ body.tight{overflow:hidden}
 <figure>
 <div class="frame">
 <button id="prev" class="control" aria-label="上一张"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
-<button class="stage" aria-label="全屏看图"><img id="mainImage" fetchpriority="high" alt=""><span class="stamp">上版 · 同机位</span><p id="loading">正在加载高清图</p></button>
+<button class="stage" aria-label="全屏看图"><img id="mainImage" fetchpriority="high" alt=""><span class="stamp">上一版布局</span><p id="loading">正在加载高清图</p></button>
 <div class="error" hidden>这张图暂时没能打开<button id="retry">重新加载</button></div>
 <button id="next" class="control" aria-label="下一张"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
 </div>
 <figcaption class="meta">
-<div class="title" aria-live="polite"><div class="counter"><strong id="count">01</strong> / 13</div><h1>客餐厅</h1></div>
+<div class="title" aria-live="polite"><div class="counter"><strong id="count">01</strong> / 36</div><h1>客餐厅</h1></div>
 <div class="links">
-<button id="compare" aria-pressed="false">对比上版</button><button id="full"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>全屏</button>
+<button id="compare" aria-pressed="false">上一版</button><button id="full"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>全屏</button>
 <a href="../?room=1&amp;view=hd" id="hd"><svg viewBox="0 0 24 24"><path d="M4 14a10 5 0 1 1 13 2m-1-4 1 4 4-1"/></svg>高清环视</a>
 <a href="../?room=1" id="model"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5m-9 5L3 7m9 5v10"/></svg>互动 3D</a>
 </div></figcaption>
 </figure>
 <nav id="thumbs" aria-label="按空间选图"></nav>
-<p class="tip"><span><b id="info">新版模型 · Blender Cycles</b></span>左右滑动切换，点图放大。尺寸与结构以现场复核为准。</p>
+<p class="tip"><span><b id="info">新版模型 · Blender Cycles</b></span>左右滑动换图，点图放大。环视采用房间默认布置，结构和设备尺寸待复核。</p>
 </main>
 <div class="overlay" id="zoom" hidden role="dialog" aria-label="放大查看渲染图" aria-modal="true">
 <div class="bar"><span id="room"></span><div>
@@ -120,16 +124,16 @@ body.tight{overflow:hidden}
 <div id="manual" hidden><label>请长按链接复制<input readonly aria-label="当前视角链接"></label><button>关闭</button></div>
 <script>
 (()=>{
-const $=q=>document.querySelector(q),names=['客餐厅','餐厅','公婆房','夫妻房','宝宝房','电竞书房','庭院','茶室','玄关','厨房','洗烘晾晒','公卫','主卫'],num=names.length,bar=$('#thumbs'),image=$('#mainImage'),zoom=$('#zoom'),canvas=$('#surface'),big=$('#large'),stage=$('.stage'),error=$('.error'),loader=$('#loading');
+const $=q=>document.querySelector(q),names=["客厅","日常四席","父母房","夫妻房","健身房","电竞书房","大阳台","茶室","入户 800 库","厨房","洗烘晾晒","公卫外盆","主卫淋浴","单人餐桌","八人聚餐","父母挂衣","未来儿童房","双台盆","朝庭院备选","清洁基站","夫妻挂衣","换向灶台","沙发看窗","电视书墙","全身镜","备餐电器","独立鞋柜","吊装投影","攀爬设备","保留原墙","撤床尾柜","客厅留空","露天茶席","行李柜关门","固定双杆","床尾挂柜"],num=names.length,bar=$('#thumbs'),image=$('#mainImage'),zoom=$('#zoom'),canvas=$('#surface'),big=$('#large'),stage=$('.stage'),error=$('.error'),loader=$('#loading');
 let prior=false,current=1,ignoreTap=0,initial=null,scale=1,x=0,y=0,pointers=new Map(),touch=null,returnTo,tid;
 const clamp=(a,b,c)=>Math.max(b,Math.min(c,a));
-const url=i=>'./'+i+'.jpg';
-const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){let t=e.target;t.src="./thumb/"+t.dataset.id+".jpg";observer.unobserve(t)}}),{root:bar,rootMargin:'0px 145px'}):null;
+const url=i=>'./'+i+'.jpg?v=3';
+const observer='IntersectionObserver'in window?new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){let t=e.target;t.src="./thumb/"+t.dataset.id+".jpg?v=3";observer.unobserve(t)}}),{root:bar,rootMargin:'0px 145px'}):null;
 const buttons=names.map((name,k)=>{
  let n=k+1,b=document.createElement('button'),thumb=document.createElement('img');
  b.className='thumb';b.setAttribute('aria-label','查看'+name);b.dataset.room=n;
  thumb.dataset.id=n;thumb.alt='';thumb.decoding='async';thumb.fetchPriority='low';b.append(thumb,document.createTextNode(name));bar.appendChild(b);
- b.onclick=()=>show(n);if(observer)observer.observe(thumb);else{thumb.loading='lazy';thumb.src="./thumb/"+n+".jpg"}return b;
+ b.onclick=()=>show(n);if(observer)observer.observe(thumb);else{thumb.loading='lazy';thumb.src="./thumb/"+n+".jpg?v=3"}return b;
 });
 function centered(){
  const b=buttons[current-1],r=b.getBoundingClientRect(),c=bar.getBoundingClientRect();
@@ -138,19 +142,22 @@ function centered(){
 function byHash(){let n=Number(location.hash.slice(1));return Number.isInteger(n)&&n>0&&n<=num?n:1}
 function load(retry=false){
  error.hidden=true;loader.hidden=false;stage.disabled=true;$('#full').disabled=true;
- let src=(prior?'./before/'+current+'.jpg':url(current))+(retry?'?retry='+Date.now():'');image.alt=names[current-1]+(prior?'上版':'新版')+'三维模型渲染图';
- $('#compare').textContent=prior?'回到新版':'对比上版';$('#compare').setAttribute('aria-pressed',String(prior));document.body.classList.toggle('prior',prior);
- $('#info').textContent=prior?'上版模型 · 同机位补渲':'新版模型 · Blender Cycles';
+ let src=(prior?'./before/'+current+'.jpg?v=3':url(current))+(retry?'&retry='+Date.now():'');image.alt=names[current-1]+(prior?'上版':'新版')+'三维模型渲染图';
+ $('#compare').textContent=prior?'回到新版':'上一版';$('#compare').setAttribute('aria-pressed',String(prior));document.body.classList.toggle('prior',prior);
+ $('#info').textContent=prior?'上一版装修方案':'新版模型 · Blender Cycles';
  image.onload=()=>{loader.hidden=true;stage.disabled=false;$('#full').disabled=false};
  image.onerror=()=>{loader.hidden=true;error.hidden=false};
  image.src=src;
  if(!zoom.hidden){big.src=src;big.alt=image.alt;$('#room').textContent=names[current-1];reset()}
 }
 function show(i,replace=true){prior=false;
- current=(i+num-1)%num+1;const label=names[current-1];
+ current=(i+num-1)%num+1;$("#compare").hidden=current>13;const label=names[current-1];
  $('#count').textContent=String(current).padStart(2,'0');$('h1').textContent=label;
  document.title='逸翠庭 · '+label+'｜全屋高清渲染';
- $('#hd').href='../?room='+current+'&view=hd';$('#model').href='../?room='+current;
+ const room=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,2,2,3,15,14,1,11,4,10,1,1,9,10,9,8,5,10,4,1,7,9,11,4][current];const query={14:'&seats=1',15:'&seats=8',16:'&closet=1',17:'&child=1',19:'&garden=1',20:'&focus=dock',21:'&closet=1',22:'&focus=cook',23:'&focus=window',24:'&turn=1',25:'&focus=mirror',26:'&focus=electro',27:'&focus=shoe',28:'&focus=lens',29:'&focus=wallbars',30:'&keep=1',31:'&foot=0',32:'&clear=1',33:'&open=1',34:'&luggage=0',35:'&dry=0'};
+ $('#hd').href='../?room='+room+'&view=hd';$('#model').href='../?room='+room+(query[current]||'');
+ $('#hd').textContent=current>13&&![17,18].includes(current)?'默认环视':'高清环视';
+ $('#compare').setAttribute('aria-label',current===5?'查看旧版宝宝房':'查看上一版布局');
  buttons.forEach((b,i)=>b.setAttribute('aria-current',String(i+1===current)));
  if(replace)try{history.replaceState(null,'','#'+current)}catch(e){location.hash=String(current)}
  load();centered();
